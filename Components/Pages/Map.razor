@@ -1,0 +1,42 @@
+﻿@page "/map"
+@inject IJSRuntime JS
+
+<h3>Google Map</h3>
+
+<div id="map" style="width:100%; height:70vh; border-radius:12px;"></div>
+
+@if (lastClick is not null)
+{
+    <p>You clicked: @lastClick!.Lat, @lastClick!.Lng</p>
+}
+
+@code {
+    private DotNetObjectReference<object>? _objRef;
+    private Coords? lastClick;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+
+        _objRef = DotNetObjectReference.Create((object)this);
+
+        await JS.InvokeVoidAsync("blazorMaps.create", "map", new
+        {
+            center = new { lat = 41.5868, lng = -93.6250 },
+            zoom = 11,
+            dotNetRef = _objRef
+        });
+    }
+
+    [JSInvokable]
+    public Task OnMapClick(Coords c)
+    {
+        lastClick = c;
+        StateHasChanged();
+        return Task.CompletedTask;
+    }
+
+    public class Coords { public double Lat { get; set; } public double Lng { get; set; } }
+
+    public void Dispose() => _objRef?.Dispose();
+}

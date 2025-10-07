@@ -1,0 +1,28 @@
+﻿@page "/admin/mapskey"
+@rendermode InteractiveServer
+@inject IApiKeyStore Store
+
+<h3>Set Google Maps API Key</h3>
+
+<div class="mb-3">
+    <input @bind="key" class="form-control" placeholder="Paste API key" />
+</div>
+<button class="btn btn-primary" @onclick="Save">Save</button>
+@if (saved)
+{
+    <span class="text-success ms-2">Saved.</span>
+}
+
+@code {
+    private string? key;
+    private bool saved;
+
+    private async Task Save()
+    {
+        if (!string.IsNullOrWhiteSpace(key))
+        {
+            await Store.SetGoogleMapsApiKeyAsync(key);
+            saved = true;
+        }
+    }
+}

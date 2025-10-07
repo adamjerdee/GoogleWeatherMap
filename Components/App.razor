@@ -1,0 +1,39 @@
+﻿@using Microsoft.AspNetCore.Components
+@inject IApiKeyStore ApiKeyStore
+
+@code {
+    private string? _mapsKey;
+    protected override async Task OnInitializedAsync()
+    {
+        // Runs on server in Blazor Web App bootstrapping
+        _mapsKey = await ApiKeyStore.GetGoogleMapsApiKeyAsync();
+    }
+}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/" />
+    <link rel="stylesheet" href="bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="GoogleWeatherMap.styles.css" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <HeadOutlet />
+</head>
+
+<body>
+    <Routes />
+    <script src="_framework/blazor.web.js"></script>
+    <!-- Your interop -->
+    <script src="js/maps.js"></script>
+    <!-- Google Maps -->
+    @if (!string.IsNullOrWhiteSpace(_mapsKey))
+    {
+        <script src="https://maps.googleapis.com/maps/api/js?key=@_mapsKey&callback=initMap&v=weekly&loading=async"
+                async defer></script>
+    }
+</body>
+
+</html>
