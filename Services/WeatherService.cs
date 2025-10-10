@@ -21,6 +21,7 @@ public class WeatherResult
     public string? State { get; set; }
     public IReadOnlyList<NwsPeriod> Periods { get; set; } = Array.Empty<NwsPeriod>();
 }
+
 public class WeatherService
 {
     private readonly IHttpClientFactory _http;

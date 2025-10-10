@@ -12,17 +12,3 @@
 {
     <span class="text-success ms-2">Saved.</span>
 }
-
-@code {
-    private string? key;
-    private bool saved;
-
-    private async Task Save()
-    {
-        if (!string.IsNullOrWhiteSpace(key))
-        {
-            await Store.SetGoogleMapsApiKeyAsync(key);
-            saved = true;
-        }
-    }
-}

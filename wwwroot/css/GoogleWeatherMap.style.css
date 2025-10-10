@@ -1,0 +1,45 @@
+﻿/* Compact two-row, seven-column layout */
+.forecast-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: .5rem;
+}
+
+.forecast-cell {
+    border: 1px solid #e4e4e7;
+    border-radius: .5rem;
+    padding: .5rem;
+    background: #fff;
+    min-height: 92px;
+}
+
+    .forecast-cell h6 {
+        font-size: .85rem;
+        margin: 0 0 .25rem 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+.forecast-mini {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    font-size: .85rem;
+    line-height: 1.1;
+}
+
+    .forecast-mini img {
+        width: 28px;
+        height: 28px;
+        object-fit: contain;
+    }
+
+.temp {
+    font-weight: 700;
+}
+
+.muted {
+    color: #6b7280;
+    font-size: .8rem;
+}

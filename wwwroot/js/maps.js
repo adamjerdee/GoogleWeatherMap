@@ -50,7 +50,8 @@
                 if (options?.dotNetRef) {
                     map.addListener("click", (e) =>
                         options.dotNetRef.invokeMethodAsync("OnMapClick", {
-                            lat: e.latLng.lat(), lng: e.latLng.lng()
+                            lat: e.latLng.lat(),
+                            lng: e.latLng.lng(),
                         })
                     );
                 }
@@ -59,6 +60,6 @@
             } catch (err) {
                 console.error("[maps] failed to create map:", err);
             }
-        }
+        },
     };
 })();
